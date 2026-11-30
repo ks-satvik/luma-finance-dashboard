@@ -1,61 +1,91 @@
 <div align="center">
   <img src="./public/luma-mark.svg" width="72" alt="Luma logo" />
   <h1>Luma Finance</h1>
-  <p>A simple, thoughtful dashboard for understanding everyday finances.</p>
+  <p><strong>A simple, thoughtful dashboard for understanding everyday finances.</strong></p>
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#scripts">Scripts</a> ·
+    <a href="#tech-stack">Tech stack</a> ·
+    <a href="#data-and-privacy">Privacy</a> ·
+    <a href="#roadmap">Roadmap</a>
+  </p>
 </div>
 
-Luma brings transactions, monthly budgets, spending patterns, and savings goals into one responsive workspace. It is designed to make financial information easy to scan without turning the experience into a wall of charts and numbers.
+<!-- Add a screenshot here once you have one, for example:
+<p align="center">
+  <img src="./public/screenshot.png" width="900" alt="Luma dashboard" />
+</p>
+-->
+
+Luma brings transactions, monthly budgets, spending patterns, and savings goals into one responsive workspace. It keeps financial information easy to scan instead of burying it under a wall of charts and numbers.
+
+Luma runs entirely in the browser. There is no account to create and no server behind it, and your data stays on your device.
 
 ## Features
 
 ### Dashboard
 
-- At-a-glance balance, income, spending, and savings metrics
-- Interactive weekly, monthly, and yearly balance views
-- Category-based spending breakdown
+- Balance, income, spending, and savings at a glance
+- Interactive balance chart with weekly, monthly, and yearly views
+- Spending breakdown by category
 - Recent transaction activity
 
 ### Transactions
 
-- Add income and expense entries
+- Add income and expense entries, with form validation and clear feedback
 - Search by merchant or note
 - Filter by transaction type and category
-- Delete transactions and export filtered data as CSV
-- Form validation with clear feedback
+- Delete entries
+- Export the filtered list as CSV
 
 ### Budgets and goals
 
-- Track spending against monthly category limits
+- Track spending against a monthly limit for each category
 - Adjust budget amounts and current spending
-- Monitor savings goals and their completion progress
-- Add contributions directly to a selected goal
+- Follow savings goals and their progress toward completion
+- Add contributions directly to a goal
 
 ### Experience
 
 - Light and dark themes
 - Responsive layouts for desktop, tablet, and mobile
-- Persistent data using browser storage
-- Accessible controls, labels, focus states, and keyboard-friendly forms
+- Data that persists between visits through browser storage
+- Accessible controls, labels, and focus states, with keyboard-friendly forms
 
 ## Getting started
 
-### Requirements
+### Prerequisites
 
-- Node.js 20 or newer
+- [Node.js](https://nodejs.org/) 20 or newer
 - [pnpm](https://pnpm.io/) 9 or newer
 
-### Installation
+### Run locally
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/YOUR_USERNAME/luma-finance-dashboard.git
 cd luma-finance-dashboard
+
+# 2. Install dependencies
 pnpm install
+
+# 3. Start the development server
 pnpm dev
 ```
 
-Vite will print the local development URL in the terminal, usually `http://localhost:5173`.
+Open the URL that Vite prints in the terminal, usually `http://localhost:5173`.
 
-## Available scripts
+### Build for production
+
+```bash
+pnpm build     # type-check and create a production build
+pnpm preview   # serve that build locally
+```
+
+Luma is a static frontend, so the build output (`dist/` by default with Vite) can be deployed to any static host.
+
+## Scripts
 
 | Command | Description |
 | --- | --- |
@@ -64,14 +94,16 @@ Vite will print the local development URL in the terminal, usually `http://local
 | `pnpm lint` | Run ESLint across the project |
 | `pnpm preview` | Preview the production build locally |
 
-## Built with
+## Tech stack
 
-- React 19
-- TypeScript
-- Vite
-- Lucide React
-- Custom CSS and SVG charts
-- Browser `localStorage`
+| Layer | Choice |
+| --- | --- |
+| UI | React 19 |
+| Language | TypeScript |
+| Tooling | Vite, ESLint |
+| Icons | Lucide React |
+| Styling and charts | Custom CSS and hand-built SVG charts |
+| Persistence | Browser `localStorage` |
 
 ## Project structure
 
@@ -86,17 +118,21 @@ src/
 
 ## Data and privacy
 
-Luma is a frontend-only application. Transactions, budgets, goals, and theme preferences are stored locally in the current browser and are not sent to a server.
+Luma is a frontend-only application. Transactions, budgets, goals, and theme preferences are saved in your browser's `localStorage` and are never sent to a server.
 
-To reset the demo, clear the site's stored data through your browser settings.
+A few things follow from that:
 
-## Future improvements
+- **Your data lives in one browser.** It does not sync to other browsers or devices.
+- **Clearing site data resets Luma.** To start over with the demo data, clear the site's stored data in your browser settings.
+- **CSV export gives you a copy.** Export your transactions if you want to keep them outside the browser.
 
-- Account-based synchronization across devices
-- Recurring transactions and subscription tracking
-- Custom budget categories
-- Import from CSV or banking exports
-- Additional currencies and locale-aware formatting
+## Roadmap
+
+- [ ] Account-based synchronization across devices
+- [ ] Recurring transactions and subscription tracking
+- [ ] Custom budget categories
+- [ ] Import from CSV or banking exports
+- [ ] Additional currencies and locale-aware formatting
 
 ## License
 
